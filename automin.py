@@ -138,6 +138,7 @@ def make_grammer_file(transcript_path):
                     speaker_i = speaker_i.replace('(', '[').replace(')', ']')
                     line_i = line_i.replace(speaker_i, '')
 
+                    line_i = re.sub('^(:|\s)', "", line_i, flags=re.I)
                     line_i = re.sub('´|’|‘', "'", line_i, flags=re.I)
                     line_i = re.sub("[A-Za-z0-9']+-(\.?,?)[^\w<(\[]",
                                     '',
@@ -148,7 +149,7 @@ def make_grammer_file(transcript_path):
                                     line_i,
                                     flags=re.I)
                     line_i = re.sub('”', '"', line_i, flags=re.I)
-                    line_i = re.sub('[(.,:]{0,1}so[^A-Za-z0-9 ]',
+                    line_i = re.sub('\\b\W?so\W{0,2}\\b',
                                     '',
                                     line_i,
                                     flags=re.I)
@@ -161,7 +162,7 @@ def make_grammer_file(transcript_path):
                                     line_i,
                                     flags=re.I)
                     line_i = re.sub(
-                        "\b(aha+|ah+|uh-huh|um-hum|uhm+|uh+|um+|mh+m+|huh+|oh|buh+|o{3}|em(,|.|m+,|)$|e+h+m+|e{2,}h+|hm+|mm+)\b,?\.?\??!?",
+                        "\\b(aha+|ah+|uh-huh|um-hum|uhm+|uh+|um+|mh+m+|huh+|oh|buh+|o{3}|em(,|.|m+,|)$|e+h+m+|e{2,}h+|hm+|mm+)\\b,?\.?\??!?",
                         '',
                         line_i,
                         flags=re.I)
